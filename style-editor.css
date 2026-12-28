@@ -8,4 +8,11 @@ Version: dev
   .block-editor-page .wp-block[data-align="full"] {
     max-width: none; }
 
+html body:where(.block-editor-iframe__body) :where(.wp-block) {
+  max-width: 650px; }
+  html body:where(.block-editor-iframe__body) :where(.wp-block)[data-align="wide"] {
+    max-width: 1040px; }
+  html body:where(.block-editor-iframe__body) :where(.wp-block)[data-align="full"] {
+    max-width: none; }
+
 /*# sourceMappingURL=sass/maps/style-editor.css.map */

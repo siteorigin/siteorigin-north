@@ -19,3 +19,17 @@ Version: dev
 		}
 	}
 }
+
+// The editor canvas is an iframe without the .block-editor-page class. The low
+// specificity lets widths set on a block, such as a Group's content width, apply.
+html body:where(.block-editor-iframe__body) :where(.wp-block) {
+	max-width: 650px;
+
+	&[data-align="wide"] {
+		max-width: 1040px;
+	}
+
+	&[data-align="full"] {
+		max-width: none;
+	}
+}
