@@ -36,15 +36,15 @@ Inspired by the elegant majesty and purity of the Swiss Alps and built with busi
 
 SiteOrigin North includes support for:
 
+* [All in One SEO Breadcrumbs](https://wordpress.org/plugins/all-in-one-seo-pack/)
 * [Breadcrumb NavXT](https://wordpress.org/plugins/breadcrumb-navxt/)
 * [Jetpack Infinite Scroll](https://jetpack.com/support/infinite-scroll/)
-* [Jetpack Related Posts](https://jetpack.com/support/related-posts/)
 * [Max Mega Menu](https://wordpress.org/plugins/megamenu/)
 * [Page Builder by SiteOrigin](https://wordpress.org/plugins/siteorigin-panels/)
 * [Rank Math Breadcrumbs](https://wordpress.org/plugins/seo-by-rank-math/)
 * [SiteOrigin Widgets Bundle](https://wordpress.org/plugins/so-widgets-bundle/)
 * [SiteOrigin CSS](https://wordpress.org/plugins/so-css/)
-* [Yet Another Related Posts Plugin (YARPP)](https://wordpress.org/plugins/yet-another-related-posts-plugin/)
+* [UberMenu](https://wpmegamenu.com/)
 * [Yoast Breadcrumbs](https://wordpress.org/plugins/wordpress-seo/)
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/)
 
