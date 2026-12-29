@@ -471,7 +471,7 @@ if ( ! function_exists( 'siteorigin_north_display_icon' ) ) {
 
 if ( ! function_exists( 'siteorigin_north_breadcrumbs' ) ) {
 	/**
-	 * Display's breadcrumbs supported by Breadcrumb NavXT, Rank Math, and Yoast SEO.
+	 * Display's breadcrumbs supported by All in One SEO, Breadcrumb NavXT, Rank Math, and Yoast SEO.
 	 */
 	function siteorigin_north_breadcrumbs() {
 		siteorigin_settings_breadcrumbs();
