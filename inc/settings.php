@@ -1177,7 +1177,8 @@ function siteorigin_north_sidebar_zero_css( $css, $settings ) {
 
 	$sidebar_width = $settings['theme_settings_structure_sidebar_width'];
 
-	if ( $sidebar_width == 0 ) {
+	// The width includes its unit, such as 0%, so cast it to compare only the number.
+	if ( $sidebar_width !== '' && (float) $sidebar_width == 0 ) {
 		$css .= '.site-content .widget-area {
 			display: none;
 		}';
