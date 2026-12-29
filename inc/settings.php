@@ -158,7 +158,7 @@ function siteorigin_north_settings_init() {
 				'sidebar_width' => array(
 					'label'             => __( 'Sidebar Width', 'siteorigin-north' ),
 					'type'              => 'measurement',
-					'live'              => true,
+					'live'              => false,
 				),
 				'sidebar_position'               => array(
 					'type'    => 'select',
@@ -1171,11 +1171,7 @@ add_filter( 'siteorigin_settings_custom_css', 'siteorigin_north_menu_breakpoint_
  * Add CSS when sidebar width is 0.
  */
 function siteorigin_north_sidebar_zero_css( $css, $settings ) {
-	if ( ! isset( $settings[ 'theme_settings_structure_sidebar_width' ] ) ) {
-		return $css;
-	}
-
-	$sidebar_width = $settings['theme_settings_structure_sidebar_width'];
+	$sidebar_width = siteorigin_setting( 'structure_sidebar_width' );
 
 	// The width includes its unit, such as 0%, so cast it to compare only the number.
 	if ( $sidebar_width !== '' && (float) $sidebar_width == 0 ) {
