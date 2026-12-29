@@ -36,10 +36,13 @@ Inspired by the elegant majesty and purity of the Swiss Alps and built with busi
 
 SiteOrigin North includes support for:
 
+* [404page](https://wordpress.org/plugins/404page/)
 * [All in One SEO Breadcrumbs](https://wordpress.org/plugins/all-in-one-seo-pack/)
 * [Breadcrumb NavXT](https://wordpress.org/plugins/breadcrumb-navxt/)
 * [Contact Form 7](https://wordpress.org/plugins/contact-form-7/)
 * [Jetpack Infinite Scroll](https://jetpack.com/support/infinite-scroll/)
+* [Jetpack Portfolio Custom Post Type](https://jetpack.com/support/custom-content-types/)
+* [Jetpack Subscriptions](https://jetpack.com/support/subscriptions/)
 * [LiteSpeed Cache](https://wordpress.org/plugins/litespeed-cache/)
 * [Max Mega Menu](https://wordpress.org/plugins/megamenu/)
 * [Page Builder by SiteOrigin](https://wordpress.org/plugins/siteorigin-panels/)
@@ -49,6 +52,7 @@ SiteOrigin North includes support for:
 * [SiteOrigin Premium](https://siteorigin.com/downloads/premium/)
 * [Smush](https://wordpress.org/plugins/wp-smushit/)
 * [UberMenu](https://wpmegamenu.com/)
+* [WPML](https://wpml.org/)
 * [Yoast Breadcrumbs](https://wordpress.org/plugins/wordpress-seo/)
 * [WooCommerce](https://wordpress.org/plugins/woocommerce/)
 
