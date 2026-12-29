@@ -54,7 +54,7 @@
 	<?php if ( ! siteorigin_page_setting( 'hide_masthead', false ) ) { ?>
 		<header id="masthead" class="site-header layout-<?php echo sanitize_html_class( str_replace( '_', '-', siteorigin_setting( 'masthead_layout' ) ) ); ?> <?php if ( siteorigin_setting( 'navigation_sticky' ) ) {
 			echo 'sticky-menu';
-		} ?>" <?php if ( siteorigin_setting( 'navigation_sticky_scale' ) ) {
+		} ?>" <?php if ( siteorigin_setting( 'navigation_sticky' ) && siteorigin_setting( 'navigation_sticky_scale' ) ) {
 			echo 'data-scale-logo="true"';
 		} ?> >
 			<div class="container">
