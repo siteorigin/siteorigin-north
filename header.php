@@ -145,7 +145,7 @@
 							}
 							?>
 
-							<?php if ( siteorigin_setting( 'navigation_search' ) && ! ( function_exists( 'ubermenu' ) || function_exists( 'max_mega_menu_is_enabled' ) ) ) { ?>
+							<?php if ( siteorigin_setting( 'navigation_search' ) && ! ( function_exists( 'ubermenu' ) || ( function_exists( 'max_mega_menu_is_enabled' ) && max_mega_menu_is_enabled( 'primary' ) ) ) ) { ?>
 								<button type="button" class="north-search-icon">
 									<span class="screen-reader-text"><?php esc_html_e( 'Open search bar', 'siteorigin-north' ); ?></span>
 									<?php siteorigin_north_display_icon( 'search' ); ?>
