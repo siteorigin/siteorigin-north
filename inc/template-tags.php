@@ -20,8 +20,6 @@ if ( ! function_exists( 'siteorigin_north_display_logo' ) ) {
 			<span class="screen-reader-text"><?php esc_html_e( 'Home', 'siteorigin-north' ); ?></span><?php
 				echo wp_get_attachment_image( $logo, 'full', false, $attrs );
 			?></a><?php
-
-			do_action( 'siteorigin_north_logo_after' );
 		} elseif ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) {
 			?><?php the_custom_logo(); ?><?php
 		} else {
@@ -32,6 +30,8 @@ if ( ! function_exists( 'siteorigin_north_display_logo' ) ) {
 				<?php
 			}
 		}
+
+		do_action( 'siteorigin_north_logo_after' );
 
 		if ( ( $logo || ( function_exists( 'has_custom_logo' ) && has_custom_logo() ) ) && siteorigin_setting( 'branding_site_title' ) ) {
 			do_action( 'siteorigin_north_logo_title_before' );
