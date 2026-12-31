@@ -107,6 +107,18 @@ function siteorigin_north_settings_init() {
 					'description' => __( 'Applied to bylines.', 'siteorigin-north' ),
 					'live'        => true,
 				),
+				'text_site_title' => array(
+					'type'        => 'color',
+					'label'       => __( 'Site Title Color', 'siteorigin-north' ),
+					'description' => __( 'Leave empty to use the Dark Text Color.', 'siteorigin-north' ),
+					'live'        => true,
+				),
+				'text_site_description' => array(
+					'type'        => 'color',
+					'label'       => __( 'Site Description Color', 'siteorigin-north' ),
+					'description' => __( 'Leave empty to use the Medium Text Color.', 'siteorigin-north' ),
+					'live'        => true,
+				),
 				'text_menu'   => array(
 					'type'  => 'color',
 					'label' => __( 'Menu Text Color', 'siteorigin-north' ),
@@ -1185,6 +1197,23 @@ function siteorigin_north_sidebar_zero_css( $css, $settings ) {
 add_filter( 'siteorigin_settings_custom_css', 'siteorigin_north_sidebar_zero_css', 10, 2 );
 
 /**
+ * Add CSS for the site title and site description colors.
+ */
+function siteorigin_north_site_branding_css( $css, $settings ) {
+	// Each color needs its own line. Lines with an unchanged setting are removed.
+	$css .= '
+	#masthead .site-branding .site-title,#masthead .site-branding .logo-site-title {
+	color: ${fonts_text_site_title};
+	}
+	#masthead .site-branding .site-description {
+	color: ${fonts_text_site_description};
+	}';
+
+	return $css;
+}
+add_filter( 'siteorigin_settings_custom_css', 'siteorigin_north_site_branding_css', 10, 2 );
+
+/**
  * Add default settings.
  *
  * @return mixed
@@ -1204,6 +1233,10 @@ function siteorigin_north_settings_defaults( $defaults ) {
 	$defaults['fonts_text_medium']     	                   = '#595959';
 	$defaults['fonts_text_light']      	                   = '#898989';
 	$defaults['fonts_text_meta']       	                   = '#b0b0b0';
+
+	// Empty, so the site title and description use the text colors above.
+	$defaults['fonts_text_site_title']                     = '';
+	$defaults['fonts_text_site_description']               = '';
 
 	// The new menu font colors.
 	$defaults['fonts_text_menu']                           = '#898989';
