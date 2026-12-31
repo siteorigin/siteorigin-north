@@ -131,14 +131,40 @@
 		return height;
 	};
 
+	// Check if a link is to another page. A link without a query is treated as this page,
+	// as the current page can have a tracking query.
+	var isOtherPage = function( link ) {
+		return link.host !== window.location.host ||
+			link.pathname.replace( /\/$/, '' ) !== window.location.pathname.replace( /\/$/, '' ) ||
+			( link.search !== '' && link.search !== window.location.search );
+	};
+
+	// Stop the current smooth scroll, and any queued after it.
+	var stopSmoothScroll = function() {
+		$( window ).off( '.northScroll' );
+		$( 'html, body' ).stop( true );
+	};
+
 	$.fn.northSmoothScroll = function() {
-		$( this ).on( 'click', function( e ) {
+		// The mobile menu sets this up each time it's opened, so remove any existing handler.
+		$( this ).off( 'click.northScroll' ).on( 'click.northScroll', function( e ) {
+			if ( isOtherPage( this ) ) {
+				return;
+			}
+
 			var $a = $( this );
 			var $target = $( '[name=' + this.hash.slice( 1 ) + ']' ).length ? $( '[name=' + this.hash.slice( 1 ) + ']' ) : $( $a.get( 0 ).hash );
 			if ( $target.length ) {
-				$( 'html, body' ).stop().animate( {
+				stopSmoothScroll();
+
+				// Let the visitor interrupt the scroll.
+				$( window ).on( 'wheel.northScroll touchmove.northScroll', stopSmoothScroll );
+
+				$( 'html, body' ).animate( {
 					scrollTop: $target.offset().top - headerHeight( $target )
-				}, 1000 );
+				}, 1000 ).promise().done( function() {
+					$( window ).off( '.northScroll' );
+				} );
 
 				return false;
 			}
