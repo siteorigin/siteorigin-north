@@ -131,8 +131,20 @@
 		return height;
 	};
 
+	// Check if a link is to another page. A link without a query is treated as this page,
+	// as the current page can have a tracking query.
+	var isOtherPage = function( link ) {
+		return link.host !== window.location.host ||
+			link.pathname.replace( /\/$/, '' ) !== window.location.pathname.replace( /\/$/, '' ) ||
+			( link.search !== '' && link.search !== window.location.search );
+	};
+
 	$.fn.northSmoothScroll = function() {
 		$( this ).on( 'click', function( e ) {
+			if ( isOtherPage( this ) ) {
+				return;
+			}
+
 			var $a = $( this );
 			var $target = $( '[name=' + this.hash.slice( 1 ) + ']' ).length ? $( '[name=' + this.hash.slice( 1 ) + ']' ) : $( $a.get( 0 ).hash );
 			if ( $target.length ) {
