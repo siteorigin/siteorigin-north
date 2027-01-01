@@ -1105,10 +1105,10 @@ function siteorigin_north_wc_settings_custom_css( $css ) {
 	background: ${branding_accent_dark};
 	border-color: ${branding_accent_dark};
 	}
-	.widget_price_filter .ui-slider {
+	.woocommerce .widget_price_filter .price_slider_wrapper .ui-slider {
 	background-color: ${branding_accent};
 	}
-	.widget_price_filter .ui-slider .ui-slider-range,.widget_price_filter .ui-slider .ui-slider-handle {
+	.woocommerce .widget_price_filter .ui-slider .ui-slider-range,.woocommerce .widget_price_filter .ui-slider .ui-slider-handle {
 	background-color: ${branding_accent_dark};
 	}
 	.widget_price_filter .price_slider_amount .button {
