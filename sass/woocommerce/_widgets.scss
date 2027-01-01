@@ -15,16 +15,18 @@
 }
 
 // Pricing filter.
-.widget_price_filter {
-	.ui-slider {
+.woocommerce .widget_price_filter {
+	.price_slider_wrapper .ui-slider {
 		background-color: $color__primary_accent;
-
-		.ui-slider-range,
-		.ui-slider-handle {
-			background-color: $color__primary_accent_dark;
-		}
 	}
 
+	.ui-slider .ui-slider-range,
+	.ui-slider .ui-slider-handle {
+		background-color: $color__primary_accent_dark;
+	}
+}
+
+.widget_price_filter {
 	.price_slider_amount {
 		.button {
 			background: transparent;

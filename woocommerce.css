@@ -880,11 +880,12 @@ body:not(.no-active-sidebar) .woocommerce table.shop_table .wc-buttons .cart-but
   .widget_shopping_cart .widget_shopping_cart_content .buttons {
     text-align: center; }
 
-.widget_price_filter .ui-slider {
+.woocommerce .widget_price_filter .price_slider_wrapper .ui-slider {
   background-color: #c75d5d; }
-  .widget_price_filter .ui-slider .ui-slider-range,
-  .widget_price_filter .ui-slider .ui-slider-handle {
-    background-color: #a94346; }
+
+.woocommerce .widget_price_filter .ui-slider .ui-slider-range,
+.woocommerce .widget_price_filter .ui-slider .ui-slider-handle {
+  background-color: #a94346; }
 
 .widget_price_filter .price_slider_amount .button {
   background: transparent;
