@@ -142,3 +142,74 @@ if ( ! function_exists( 'siteorigin_north_excerpt_length' ) ) {
 	}
 }
 add_filter( 'excerpt_length', 'siteorigin_north_excerpt_length', 999 );
+
+if ( ! function_exists( 'siteorigin_north_section_menu_items' ) ) {
+	/**
+	 * Remove the current state from menu links to sections of the current page.
+	 *
+	 * WordPress ignores the # when it looks for current menu items, so it marks every section link as current.
+	 * The section in view is marked in js/north.js.
+	 */
+	function siteorigin_north_section_menu_items( $items, $args ) {
+		// Mega menu plugins output their own menus without this ID.
+		if ( empty( $args->menu_id ) || $args->menu_id !== 'primary-menu' ) {
+			return $items;
+		}
+
+		$parents = array();
+		$current_items = array();
+		$has_sections = false;
+
+		foreach ( $items as $item ) {
+			$parents[ $item->db_id ] = (int) $item->menu_item_parent;
+
+			// WordPress can add the class without setting the property.
+			if ( empty( $item->current ) && ! in_array( 'current-menu-item', (array) $item->classes, true ) ) {
+				continue;
+			}
+
+			if ( (string) wp_parse_url( $item->url, PHP_URL_FRAGMENT ) === '' ) {
+				$current_items[] = $item;
+				continue;
+			}
+
+			$has_sections = true;
+			$item->current = false;
+			$item->classes = array_diff( (array) $item->classes, array( 'current-menu-item', 'current_page_item' ) );
+		}
+
+		if ( ! $has_sections ) {
+			return $items;
+		}
+
+		// Find the parents of the items that are still current.
+		$current_parents = array();
+		$current_ancestors = array();
+
+		foreach ( $current_items as $item ) {
+			$item->current = true;
+			$parent = (int) $item->menu_item_parent;
+			$current_parents[ $parent ] = true;
+
+			while ( ! empty( $parent ) && ! isset( $current_ancestors[ $parent ] ) ) {
+				$current_ancestors[ $parent ] = true;
+				$parent = isset( $parents[ $parent ] ) ? $parents[ $parent ] : 0;
+			}
+		}
+
+		foreach ( $items as $item ) {
+			if ( ! empty( $item->current_item_parent ) && ! isset( $current_parents[ $item->db_id ] ) ) {
+				$item->current_item_parent = false;
+				$item->classes = array_diff( (array) $item->classes, array( 'current-menu-parent', 'current_page_parent' ) );
+			}
+
+			if ( ! empty( $item->current_item_ancestor ) && ! isset( $current_ancestors[ $item->db_id ] ) ) {
+				$item->current_item_ancestor = false;
+				$item->classes = array_diff( (array) $item->classes, array( 'current-menu-ancestor', 'current_page_ancestor' ) );
+			}
+		}
+
+		return $items;
+	}
+}
+add_filter( 'wp_nav_menu_objects', 'siteorigin_north_section_menu_items', 10, 2 );
