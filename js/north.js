@@ -216,12 +216,15 @@
 			}
 			$menu.data( 'current-section', section );
 
-			// Store the page's own current items. The mobile menu is a copy, so it can already have this.
+			// Store the page's own current state. The mobile menu is a copy, so it can already have this.
 			$items.not( '[data-page-current]' ).each( function() {
 				var $item = $( this );
-				$item.attr( 'data-page-current', currentMenuClasses.filter( function( name ) {
-					return $item.hasClass( name );
-				} ).join( ' ' ) );
+				$item.attr( 'data-page-current', JSON.stringify( {
+					classes: currentMenuClasses.filter( function( name ) {
+						return $item.hasClass( name );
+					} ).join( ' ' ),
+					aria: $item.children( 'a' ).attr( 'aria-current' ) || null
+				} ) );
 			} );
 
 			$items.removeClass( currentMenuClasses.join( ' ' ) ).children( 'a' ).removeAttr( 'aria-current' );
@@ -239,8 +242,9 @@
 			}
 
 			$items.each( function() {
-				$( this ).addClass( $( this ).attr( 'data-page-current' ) );
-			} ).filter( '.current-menu-item' ).children( 'a' ).attr( 'aria-current', 'page' );
+				var pageCurrent = JSON.parse( $( this ).attr( 'data-page-current' ) );
+				$( this ).addClass( pageCurrent.classes ).children( 'a' ).attr( 'aria-current', pageCurrent.aria );
+			} );
 		} );
 	};
 
