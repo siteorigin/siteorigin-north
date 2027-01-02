@@ -621,6 +621,8 @@ a {
       .main-navigation ul .children a:hover,
       .main-navigation ul .children a.focus {
         color: #595959; }
+    .main-navigation ul .sub-menu li.current-menu-item > a, .main-navigation ul .sub-menu li.current-menu-ancestor > a {
+      color: #292929; }
     body:not(.ios) .main-navigation ul li:hover > ul,
     body:not(.ios) .main-navigation ul li.focus > ul {
       opacity: 1;
@@ -884,6 +886,8 @@ a {
         display: block;
         text-decoration: none;
         width: 100% !important; }
+      #mobile-navigation ul li.current-menu-item > a {
+        color: #c75d5d; }
       #mobile-navigation ul li.menu-item-has-children > a {
         padding-right: 40px; }
         #mobile-navigation ul li.menu-item-has-children > a:not([href]) {

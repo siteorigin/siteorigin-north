@@ -656,6 +656,9 @@ function siteorigin_north_settings_custom_css( $css ) {
 	.main-navigation ul .sub-menu a:hover,.main-navigation ul .sub-menu a.focus,.main-navigation ul .children a:hover,.main-navigation ul .children a.focus {
 	color: ${fonts_text_menu_hover};
 	}
+	.main-navigation ul .sub-menu li.current-menu-item > a,.main-navigation ul .sub-menu li.current-menu-ancestor > a {
+	color: ${fonts_text_menu_current};
+	}
 	.main-navigation .menu > li.current-menu-item > a,.main-navigation .menu > li.current-menu-ancestor > a {
 	color: ${fonts_text_menu_current};
 	}
@@ -714,6 +717,9 @@ function siteorigin_north_settings_custom_css( $css ) {
 	}
 	#mobile-navigation ul li a {
 	color: ${responsive_mobile_menu_text_color};
+	}
+	#mobile-navigation ul li.current-menu-item > a {
+	color: ${branding_accent};
 	}
 	#mobile-navigation ul li .dropdown-toggle {
 	color: ${responsive_mobile_menu_text_color};
