@@ -518,6 +518,13 @@ function siteorigin_north_woocommerce_settings( $settings ) {
 					'description' => esc_html__( 'Display WooCommerce cart in the main menu on cart and checkout page.', 'siteorigin-north' ),
 				),
 
+				'cart_dropdown_text_color' => array(
+					'type' => 'color',
+					'label' => esc_html__( 'Cart Dropdown Text Color', 'siteorigin-north' ),
+					'description' => esc_html__( 'Leave empty to use the default text colors.', 'siteorigin-north' ),
+					'live' => true,
+				),
+
 				'display_quick_view' => array(
 					'type' => 'checkbox',
 					'label' => esc_html__( 'Display Quick View button', 'siteorigin-north' ),
@@ -1075,6 +1082,13 @@ function siteorigin_north_wc_settings_custom_css( $css ) {
 	background-color: ${masthead_background_color};
 	border: 1px solid ${masthead_border_color};
 	}
+	.shopping-cart-dropdown .widget_shopping_cart_content,.shopping-cart-dropdown .widget_shopping_cart_content .cart_list .mini_cart_item a {
+	color: ${woocommerce_cart_dropdown_text_color};
+	}
+	.shopping-cart-dropdown .widget_shopping_cart_content .buttons a:first-of-type:not(.checkout):not(:hover) {
+	border-color: ${woocommerce_cart_dropdown_text_color};
+	color: ${woocommerce_cart_dropdown_text_color};
+	}
 	.woocommerce form.login .button {
 	.font( ${fonts_headings} );
 	background: ${branding_accent};
@@ -1326,6 +1340,7 @@ function siteorigin_north_settings_defaults( $defaults ) {
 	$defaults['woocommerce_equalize_rows']                 = false;
 	$defaults['woocommerce_display_cart']                  = true;
 	$defaults['woocommerce_display_checkout_cart']         = false;
+	$defaults['woocommerce_cart_dropdown_text_color']      = '';
 	$defaults['woocommerce_display_quick_view']            = false;
 	$defaults['woocommerce_sidebar_position']              = 'right';
 
