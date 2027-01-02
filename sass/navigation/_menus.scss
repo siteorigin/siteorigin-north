@@ -99,6 +99,16 @@
 			}
 		}
 
+		.sub-menu li {
+
+			&.current-menu-item,
+			&.current-menu-ancestor {
+				> a {
+					color: $navigation__link_current_color;
+				}
+			}
+		}
+
 		@at-root body:not(.ios) & {
 
 			li:hover,
@@ -440,6 +450,10 @@
 				display: block;
 				text-decoration: none;
 				width: 100% !important;
+			}
+
+			&.current-menu-item > a {
+				color: $color__primary_accent;
 			}
 
 			&.menu-item-has-children > a {
