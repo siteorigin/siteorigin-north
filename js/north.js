@@ -139,6 +139,111 @@
 			( link.search !== '' && link.search !== window.location.search );
 	};
 
+	// Find the element a hash points to, in the same order as the browser.
+	var getHashTarget = function( hash ) {
+		var name = hash.slice( 1 ),
+			decoded = name;
+
+		if ( name === '' ) {
+			return null;
+		}
+
+		try {
+			decoded = decodeURIComponent( name );
+		} catch ( e ) {
+			// The hash isn't valid encoding, so use it as it's written.
+		}
+
+		return document.getElementById( name ) ||
+			$( document.getElementsByName( name ) ).filter( 'a' )[0] ||
+			document.getElementById( decoded ) ||
+			$( document.getElementsByName( decoded ) ).filter( 'a' )[0] ||
+			document.getElementsByName( name )[0] ||
+			document.getElementsByName( decoded )[0] ||
+			null;
+	};
+
+	// Get the menu links that point to a section of this page.
+	var getSectionLinks = function( $menu ) {
+		return $menu.find( 'a[href*="#"]:not([href="#"])' ).filter( function() {
+			return this.hash !== '' && ! isOtherPage( this );
+		} );
+	};
+
+	var menuSelector = '#site-navigation #primary-menu, #mobile-navigation';
+	var currentMenuClasses = [
+		'current-menu-item',
+		'current-menu-parent',
+		'current-menu-ancestor',
+		'current_page_item',
+		'current_page_parent',
+		'current_page_ancestor'
+	];
+
+	// Mark the menu link for the section in view as current.
+	var updateCurrentSection = function() {
+		var $mh = $( '#masthead' ),
+			line = window.innerHeight * 0.1,
+			atBottom = window.pageYOffset > 0 && window.pageYOffset + window.innerHeight >= document.documentElement.scrollHeight - 2,
+			section = null,
+			sectionTop;
+
+		if ( $mh.length ) {
+			line += Math.max( 0, $mh[0].getBoundingClientRect().bottom );
+		}
+
+		// Find the lowest section to have passed the line. The last section may be too short to reach it.
+		getSectionLinks( $( menuSelector ) ).each( function() {
+			var target = getHashTarget( this.hash );
+
+			if ( ! target || ! target.getClientRects().length ) {
+				return;
+			}
+
+			var top = target.getBoundingClientRect().top;
+			if ( ( atBottom || top <= line ) && ( section === null || top > sectionTop ) ) {
+				section = target;
+				sectionTop = top;
+			}
+		} );
+
+		$( menuSelector ).each( function() {
+			var $menu = $( this ),
+				$items = $menu.find( 'li' );
+
+			if ( $menu.data( 'current-section' ) === section ) {
+				return;
+			}
+			$menu.data( 'current-section', section );
+
+			// Store the page's own current items. The mobile menu is a copy, so it can already have this.
+			$items.not( '[data-page-current]' ).each( function() {
+				var $item = $( this );
+				$item.attr( 'data-page-current', currentMenuClasses.filter( function( name ) {
+					return $item.hasClass( name );
+				} ).join( ' ' ) );
+			} );
+
+			$items.removeClass( currentMenuClasses.join( ' ' ) ).children( 'a' ).removeAttr( 'aria-current' );
+
+			var $link = getSectionLinks( $menu ).filter( function() {
+				return section !== null && getHashTarget( this.hash ) === section;
+			} ).first();
+
+			if ( $link.length ) {
+				$link.attr( 'aria-current', 'location' )
+					.closest( 'li' ).addClass( 'current-menu-item' )
+					.parents( 'li' ).addClass( 'current-menu-ancestor' )
+					.first().addClass( 'current-menu-parent' );
+				return;
+			}
+
+			$items.each( function() {
+				$( this ).addClass( $( this ).attr( 'data-page-current' ) );
+			} ).filter( '.current-menu-item' ).children( 'a' ).attr( 'aria-current', 'page' );
+		} );
+	};
+
 	// Stop the current smooth scroll, and any queued after it.
 	var stopSmoothScroll = function() {
 		$( window ).off( '.northScroll' );
@@ -152,8 +257,7 @@
 				return;
 			}
 
-			var $a = $( this );
-			var $target = $( '[name=' + this.hash.slice( 1 ) + ']' ).length ? $( '[name=' + this.hash.slice( 1 ) + ']' ) : $( $a.get( 0 ).hash );
+			var $target = $( getHashTarget( this.hash ) );
 			if ( $target.length ) {
 				stopSmoothScroll();
 
@@ -309,6 +413,10 @@
 
 			$( window ).on( 'resize', mmOverflow );
 			$( '#mobile-navigation' ).on( 'scroll', mmOverflow );
+
+			if ( getSectionLinks( $mobileMenu ).length ) {
+				updateCurrentSection();
+			}
 		}
 
 		$mobileMenu.slideToggle( 'fast' );
@@ -475,6 +583,21 @@
 		// Handle smooth scrolling.
 		if ( siteoriginNorth.smoothScroll ) {
 			$( '#site-navigation a[href*="#"]:not([href="#"])' ).add( 'a[href*="#"]:not([href="#"])' ).not( '.lsow-tab a[href*="#"]:not([href="#"]), .wc-tabs a[href*="#"]:not([href="#"]), .iw-so-tab-title a[href*="#"]:not([href="#"]), .comment-navigation a[href*="#"]' ).northSmoothScroll();
+		}
+
+		// Mark the section in view in the menu.
+		if ( getSectionLinks( $( menuSelector ) ).length ) {
+			var sectionUpdateQueued = false;
+			$( window ).on( 'scroll resize', function() {
+				if ( ! sectionUpdateQueued ) {
+					sectionUpdateQueued = true;
+					window.requestAnimationFrame( function() {
+						sectionUpdateQueued = false;
+						updateCurrentSection();
+					} );
+				}
+			} );
+			updateCurrentSection();
 		}
 
 		var $mh = $( '#masthead' ),
@@ -702,7 +825,7 @@
 
 		// Adjust for sticky header when linking from external anchors.
 		if ( typeof scrollOnLoad != "undefined" ) {
-			var $target = $( window.location.hash );
+			var $target = $( getHashTarget( window.location.hash ) );
 			if ( $target.length ) {
 				setTimeout( function() {
 					$( 'html, body' ).stop().animate( {
