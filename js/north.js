@@ -592,7 +592,7 @@
 		// Mark the section in view in the menu.
 		if ( getSectionLinks( $( menuSelector ) ).length ) {
 			var sectionUpdateQueued = false;
-			$( window ).on( 'scroll resize', function() {
+			var queueSectionUpdate = function() {
 				if ( ! sectionUpdateQueued ) {
 					sectionUpdateQueued = true;
 					window.requestAnimationFrame( function() {
@@ -600,7 +600,13 @@
 						updateCurrentSection();
 					} );
 				}
-			} );
+			};
+			$( window ).on( 'scroll resize', queueSectionUpdate );
+
+			// Content can change height without the page scrolling.
+			if ( window.ResizeObserver ) {
+				new ResizeObserver( queueSectionUpdate ).observe( document.body );
+			}
 			updateCurrentSection();
 		}
 
